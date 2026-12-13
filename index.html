@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153a33">
+<meta name="description" content="Procvičování veřejného zdravotnictví, zdravotního pojištění, demografie a prevence.">
+<title>Veřejné zdravotnictví | Příprava na zkoušku</title>
+<style>
+:root{color-scheme:light;--green:#153a33;--ink:#172e28;--muted:#415850;--paper:#f6f5ee;--white:#fffefa;--line:#d7dfd4;--accent:#d9ec9a;--warn:#7e372e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 "Segoe UI",system-ui,sans-serif}
+h1,h2,h3,p{margin:0} h1,h2{font-family:Georgia,serif;letter-spacing:-.04em;font-weight:500;line-height:1.04}
+h1{font-size:clamp(2.6rem,6.6vw,5.75rem);max-width:12ch} h2{font-size:clamp(2rem,4vw,3rem)} h3{line-height:1.35}
+button,select,input{font:inherit} button,select{cursor:pointer} input{min-width:0}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid #9a5720;outline-offset:3px}
+.wrap{width:min(68rem,calc(100% - 2rem));margin-inline:auto}
+.hero{background:var(--green);color:white;overflow:hidden}
+.hero .wrap{position:relative;padding:clamp(2.75rem,7vw,5.5rem) 0}
+.hero .wrap>*:not(.rings){position:relative;z-index:1}
+.hero p{margin-top:1.2rem;max-width:41ch;color:#e3efe7;font-size:1.08rem}
+.rings{position:absolute;width:37rem;height:37rem;inset:auto -12rem -21rem auto;border:1px solid #72988c;border-radius:50%;box-shadow:0 0 0 2rem #153a33,0 0 0 2.06rem #618378,0 0 0 4rem #153a33,0 0 0 4.06rem #4c7064;pointer-events:none}
+nav{background:var(--white);border-bottom:1px solid var(--line)}
+.nav-row{display:flex;gap:.45rem;align-items:center;padding:.65rem 0;flex-wrap:wrap}
+button{border:1px solid var(--line);border-radius:.5rem;color:var(--ink);background:var(--white);padding:.6rem 1rem;font-weight:600}
+button:hover:not(:disabled){border-color:#50786a;background:#edf3e6}
+button[aria-current="page"],.primary{background:var(--green);border-color:var(--green);color:white}
+button.primary:hover:not(:disabled),button[aria-current="page"]:hover{background:#285b4c;color:white}
+button:disabled{cursor:default;opacity:.5}
+.nav-row button{border-color:transparent}.nav-row button[aria-current="page"]{border-color:var(--green)}
+.nav-row .practice{margin-left:auto;background:var(--accent);border-color:var(--accent)}
+main{padding:2.5rem 0 4rem}
+.bar,.actions,.meta{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.bar{margin:1.35rem 0 1rem}
+.field{display:grid;gap:.18rem;font-size:.92rem;font-weight:600}
+.field input,.field select{background:var(--white);border:1px solid #9aaea4;border-radius:.45rem;padding:.58rem .75rem;color:var(--ink);max-width:100%}
+.search{flex:1;min-width:min(100%,14rem)}
+.meta{justify-content:space-between;margin-bottom:1rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;align-items:start}
+details,.card{background:var(--white);border:1px solid var(--line);border-radius:.75rem}
+details summary{cursor:pointer;padding:1rem 1.15rem;font-weight:650;line-height:1.45}
+details[open] summary{border-bottom:1px solid var(--line)}
+.detail{padding:1rem 1.15rem}
+a{color:#215849;text-underline-offset:.18em}
+.detail a,.reference{display:inline-block;margin-top:.7rem;font-size:.93rem}
+.card{padding:clamp(1.05rem,3vw,2rem);max-width:52rem;margin:1.1rem 0}
+.card h3{font-size:clamp(1.25rem,3.8vw,1.8rem);margin-bottom:1rem}
+.hint{color:var(--muted);margin-top:.7rem}
+.answer,.feedback{background:#eff4e7;border-radius:.5rem;padding:1rem;margin:1rem 0}
+.feedback.wrong{background:#faede7}
+.options{display:grid;gap:.5rem;margin-bottom:.9rem}
+.option{display:flex;gap:.6rem;align-items:baseline;text-align:left;padding:.75rem .85rem}
+.option[aria-pressed="true"]{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green);background:#e8f1dc}
+.option:disabled{opacity:1}.option.correct{background:#e1efd5;border-color:#487342}.option.incorrect{background:#faede7;border-color:var(--warn)}
+.option small{width:1.4rem;flex:none;color:var(--muted);font-size:inherit}
+.progress{height:.45rem;display:block;width:100%;margin-bottom:1.1rem;accent-color:#28715c}
+.results{display:grid;gap:.55rem;margin:1rem 0}
+.results p+p{margin-top:.45rem}
+footer{border-top:1px solid var(--line);color:var(--muted);padding:1.2rem 0 2rem}
+[hidden]{display:none!important}
+@media(max-width:42rem){.grid{grid-template-columns:1fr}.rings{display:none}.nav-row{gap:.15rem}.nav-row button{padding-inline:.65rem}.nav-row .practice{margin-left:0}main{padding-top:1.8rem}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap"><div class="rings" aria-hidden="true"></div>
+<h1>Veřejné zdravotnictví</h1>
+<p>Připrav se na zkoušku. Projdi si učivo, zkus kartičky a ověř si znalosti v testu.</p>
+</div></header>
+<nav aria-label="Studijní režimy"><div class="wrap nav-row">
+<button type="button" data-view="study" aria-current="page">Učivo</button>
+<button type="button" data-view="cards">Kartičky</button>
+<button type="button" data-view="quiz">Test</button>
+<button type="button" class="practice" id="start-now">Spustit rychlý test</button>
+</div></nav>
+<main class="wrap">
+<section id="study" aria-labelledby="study-title">
+<h2 id="study-title" tabindex="-1">Přehled učiva</h2>
+<div class="bar">
+<label class="field">Téma<select id="study-topic"></select></label>
+<label class="field search">Vyhledat v učivu<input type="search" id="study-search" placeholder="Např. incidence nebo DRG"></label>
+</div><p id="study-count" class="meta" role="status"></p><div id="study-list" class="grid"></div>
+</section>
+<section id="cards" aria-labelledby="cards-title" hidden>
+<h2 id="cards-title" tabindex="-1">Kartičky</h2>
+<div class="bar"><label class="field">Téma<select id="cards-topic"></select></label><button id="mix-cards" type="button">Zamíchat</button></div>
+<div id="card-body"></div>
+</section>
+<section id="quiz" aria-labelledby="quiz-title" hidden>
+<h2 id="quiz-title" tabindex="-1">Test znalostí</h2>
+<div id="quiz-setup" class="card">
+<div class="bar">
+<label class="field">Téma<select id="quiz-topic"></select></label>
+<label class="field">Délka testu<select id="quiz-size"><option value="10">10 otázek</option><option value="20">20 otázek</option><option value="all">Všechny otázky</option></select></label>
+</div><p class="hint" id="quiz-available"></p>
+<div class="actions"><button type="button" class="primary" id="begin">Začít test</button><button type="button" id="mistakes">Procvičit chyby</button></div>
+</div>
+<div id="quiz-body"></div>
+</section>
+<noscript><p>Pro zobrazení učiva, kartiček a testu zapni JavaScript.</p></noscript>
+</main>
+<footer><div class="wrap">Zpracováno ze studijních poznámek. U statistik je uvedené sledované období a u vybraných témat najdeš odkazy na zdroje.</div></footer>
+<script id="data" type="application/json">[{"id": "1", "topic": "Pojištění a úhrady", "title": "Platby zdrav. pojišťoven nemocnicím jsou:", "options": ["Podle výkonů", "Úhradou za hospitalizaci pacienta", "Rozpočtem a podle výkonů"], "answer": null, "explanation": "Úhrady akutní lůžkové péče kombinují různé mechanismy. DRG třídí hospitalizační případy do skupin; konkrétní úhrady závisí na segmentu, smlouvě a úhradové vyhlášce.", "source": null}, {"id": "2", "topic": "Systém a zdraví", "title": "Vyberte vhodnou variantu, kt. obsahuje všechny prvky zdrav. systému ČR:", "options": ["Pacient, stát, zdrav. zařízení", "Pacient, poskytovatel, plátce", "Stát, zdrav. zařízení, zdrav. pojišťovna"], "answer": 1, "explanation": "Základní trojice je pacient, poskytovatel zdravotních služeb a plátce. Stát nastavuje a reguluje rámec systému.", "source": null}, {"id": "4", "topic": "Pojištění a úhrady", "title": "Pojištěnec zdrav. pojištění (klient/pacient) má právo na volbu praktického lékaře:", "options": ["1x/3 měsíce", "1x/6 měsíců", "1x/rok"], "answer": 0, "explanation": "Registrujícího poskytovatele hrazených služeb, například praktického lékaře, lze změnit jednou za tři měsíce (§ 11).", "source": "law"}, {"id": "5", "topic": "Pojištění a úhrady", "title": "Struktura financování zdravotní péče:", "options": ["Povinné zdrav. pojištění (70,5 %) + zaměstnavatelé a komerční pojištění (29 %)", "Povinné zdrav. pojištění (95,6 %) + přímé platby pacientů (4,4 %)", "Veřejné prostředky (88,7 %) + přímé soukromé platby (11,3 %)"], "answer": null, "explanation": "ČSÚ rozlišuje veřejné zdravotní pojištění, veřejné rozpočty a soukromé zdroje, včetně přímých plateb domácností. Pevné podíly vyžadují rok a metodiku.", "source": "accounts"}, {"id": "6", "topic": "Prevence a péče", "title": "Zdrav. pojišťovny hradí plně preventivní vyš. – mmg u všech pojišťoven (žen) ve věku:", "options": ["50 a více let", "40 a více let", "45 a více let"], "answer": 2, "explanation": "Screeningová mamografie je ženám od 45 let hrazena jednou za dva roky.", "source": "mamo"}, {"id": "7", "topic": "Demografie a studie", "title": "Potratovost v ČR v posledních 10 letech:", "options": ["Je statisticky stabilní", "Má vzestupnou tendenci", "Má sestupnou tendenci"], "answer": null, "explanation": "U potratovosti uveď období a ukazatel, například počet potratů na 1 000 obyvatel. Absolutní počet a míra odpovídají na odlišné otázky.", "source": "series"}, {"id": "8", "topic": "Pojištění a úhrady", "title": "Podíl zdrav. výdajů a HDP na 1 obyvatele se pohybuje v ČR okolo:", "options": ["5 % HDP", "7 % HDP", "15 % HDP"], "answer": null, "explanation": "Podle zdravotnických účtů ČSÚ byl podíl celkových výdajů na zdravotní péči na HDP v roce 2024 kolem 8,6 %. Pro srovnání mezi zeměmi nebo roky vždy uveď rok a metodiku.", "source": "accounts"}, {"id": "9", "topic": "Systém a zdraví", "title": "Ekvita ve zdrav. péči znamená:", "options": ["Sociální akceptabilita poskytované péče", "Dostupnost zdrav. péče", "Rovnost a spravedlnost v poskytování péče"], "answer": 2, "explanation": "Ekvita znamená spravedlnost v přístupu a poskytování péče s ohledem na rozdílné potřeby.", "source": null}, {"id": "10", "topic": "Systém a zdraví", "title": "Vrchní sestra odd. a primář odd. (přednosta kliniky) jsou součástí vedení nemocnice:", "options": ["Managementu první úrovně", "Středního managementu", "Top managementu"], "answer": 1, "explanation": "Primář a vrchní sestra typicky řídí oddělení, tedy organizační úroveň mezi vedením nemocnice a vedením jednotlivých týmů.", "source": null}, {"id": "11", "topic": "Systém a zdraví", "title": "„Nejlevnějším“ zdrav. systémem je pro stát:", "options": ["Státní zdravotnictví financované především z daní (např. VB)", "Liberálně-tržní zdravotnictví založené převážně na dobrovolném pojištění (např. USA)", "Povinné zákonné veřejné pojištění (např. ČR)"], "answer": null, "explanation": "Beveridgeův model je financován hlavně z daní, Bismarckův z povinného pojištění. Srovnání nákladů vyžaduje metriku, rok a zemi; veřejné a celkové výdaje se liší.", "source": null}, {"id": "12", "topic": "Systém a zdraví", "title": "Mezinárodní organizace zahrnující odborníky řešící problematiku veřejného zdravotnictví má zkratku:", "options": ["INPHA", "EUPHA", "ASPHA"], "answer": 1, "explanation": "EUPHA je European Public Health Association, evropská asociace pro veřejné zdraví.", "source": "eupha"}, {"id": "13", "topic": "Demografie a studie", "title": "Jak se vyvíjel počet živě narozených v ČR v letech 2022–2025?", "options": ["Statisticky se nemění", "Klesá", "Stoupá"], "answer": 1, "explanation": "Počet živě narozených v ČR klesal ve čtyřech meziročních srovnáních 2022–2025. V roce 2025 se narodilo přibližně 77,6 tisíce dětí.", "source": "pop"}, {"id": "14", "topic": "Systém a zdraví", "title": "Věda zkoumající příčiny onemocnění se nazývá:", "options": ["Etiologie", "Patogeneze", "Etiopatogeneze"], "answer": 0, "explanation": "Etiologie zkoumá příčiny nemoci, patogeneze její vznik a průběh. Etiopatogeneze spojuje obě stránky.", "source": null}, {"id": "15", "topic": "Systém a zdraví", "title": "Model, ve kterém je zdraví definováno jako schopnost jedince plnit své společenské úlohy:", "options": ["Adaptační model", "Model hraní role", "Eudemonistický model"], "answer": 1, "explanation": "Model hraní role posuzuje zdraví podle schopnosti jedince plnit očekávané sociální role.", "source": null}, {"id": "16", "topic": "Demografie a studie", "title": "Natalita znamená česky:", "options": ["Živorodnost", "Plodnost", "Mrtvorozenost"], "answer": 0, "explanation": "Natalita znamená porodnost, v demografických ukazatelích zpravidla živorodnost. Plodnost neboli fertilita vztahuje narozené k ženám v reprodukčním věku.", "source": null}, {"id": "17", "topic": "Demografie a studie", "title": "V průměrném počtu návštěv (kontaktů) zdrav. zařízení občanem patří ČR mezi země:", "options": ["S nízkým počtem návštěv", "S průměrným počtem návštěv", "S vysokým počtem návštěv"], "answer": null, "explanation": "Srovnání návštěvnosti vyžaduje rok, skupinu zemí a vymezení kontaktu. Běžným ukazatelem jsou konzultace s lékařem na osobu.", "source": null}, {"id": "18", "topic": "Demografie a studie", "title": "Struktura a pořadí příčin úmrtí v ČR v posledních letech:", "options": ["1 – zhoubná onemocnění, 2 – kardiovaskulární onemocnění, 3 – úrazy, 4 – choroby DC", "1 – kardiovaskulární choroby, 2 – zhoubná onemocnění, 3 – úrazy, 4 – choroby DC", "1 – kardiovaskulární choroby, 2 – úrazy, 3 – zhoubná onemocnění, 4 – choroby DC"], "answer": null, "explanation": "Příčiny smrti porovnávej podle roku a stejného seskupení diagnóz. Mezi hlavní skupiny patří nemoci oběhové soustavy a novotvary. Nabídnutá čtyřčlenná pořadí vyžadují ověření proti zdrojovým datům.", "source": "yearbook"}, {"id": "19", "topic": "Systém a zdraví", "title": "Co znamená non-compliance?", "options": ["Chování nemocného ve shodě s doporučením lékaře", "Odmítavé chování nemocného v neshodě s doporučením lékaře", "Odmítavé chování nemocného v neshodě s léčebným řádem nemocnice"], "answer": 1, "explanation": "V zadání je překlep. Non-compliance označuje nedodržování dohodnutého léčebného postupu; současný termín je nízká adherence a zahrnuje i neúmyslné odchylky.", "source": null}, {"id": "20", "topic": "Systém a zdraví", "title": "Model, ve kterém je zdraví definováno jako schopnost jedince uskutečňovat svůj osobní potenciál:", "options": ["Eudemonistický model", "Ekologický model", "Adaptační model"], "answer": 0, "explanation": "Eudemonistický model chápe zdraví ve vztahu k rozvoji a uskutečňování osobního potenciálu.", "source": null}, {"id": "21", "topic": "Pojištění a úhrady", "title": "Pojištění, na jehož základě má pojištěnec nárok na zdrav. péči (úhrada nákladů spojených s ošetřováním, vyšetřením, rehabilitací, pobytem ve zdrav. zařízení) se nazývá:", "options": ["Nemocenské pojištění", "Zdravotní pojištění", "Sociální pojištění"], "answer": 1, "explanation": "Z veřejného zdravotního pojištění se hradí zdravotní služby v rozsahu a za podmínek stanovených zákonem.", "source": "law"}, {"id": "22", "topic": "Pojištění a úhrady", "title": "Platby zdrav. pojišťoven praktickým lékařům jsou:", "options": ["Dle počtu pacientů a výkonů", "Úhradou za návštěvu pacientů a výkonů", "Úhradou za dohodnutou práci"], "answer": 0, "explanation": "Kombinovaná kapitačně-výkonová platba spojuje platbu za registrované pacienty s úhradou vybraných výkonů.", "source": null}, {"id": "23", "topic": "Demografie a studie", "title": "Vyšetření definované populace, při kterém jsou expozice a nemoc jedinců zjištěny ve stejném čase se nazývá:", "options": ["Průřezová studie (cross-sectional study)", "Prospektivní studie (cohort study)", "Retrospektivní studie (case-control study)"], "answer": 0, "explanation": "Průřezová studie měří expozici a výsledek ve stejném časovém řezu. Hodí se pro odhad prevalence; časovou posloupnost prokazuje obtížně.", "source": null}, {"id": "24", "topic": "Pojištění a úhrady", "title": "Plátce zdrav. pojištění, kdy osoba hradí zdrav. pojištění ve výši 13,5 % ze svého vyměřovacího základu – jedná se o:", "options": ["osobu pobírající sociální dávky", "zaměstnance", "osobu samostatně výdělečně činnou (OSVČ)"], "answer": 2, "explanation": "Sazba pojistného OSVČ je 13,5 % z jejího vyměřovacího základu. Otázku čti jako volbu z nabídnutých kategorií.", "source": null}, {"id": "25", "topic": "Pojištění a úhrady", "title": "Plátce zdrav. pojištění, kdy osoba hradí zdrav. pojištění ve výši 1/3 z 13,5 % vyměřovacího základu (hrubé mzdy) – jedná se o:", "options": ["osobu pobírající sociální dávky", "zaměstnanec (4,5 %)", "osobu samostatně výdělečně činnou"], "answer": 1, "explanation": "Zaměstnanec standardně nese třetinu pojistného (4,5 % vyměřovacího základu) a zaměstnavatel dvě třetiny (9 %).", "source": "pay"}, {"id": "26", "topic": "Pojištění a úhrady", "title": "Platby zdravotních pojišťoven nemocnicím jsou:", "options": ["podle výkonů", "rozpočtem a podle výkonů", "úhradou za hospitalizaci pacienta"], "answer": null, "explanation": "Tato otázka opakuje položku 1. U akutní lůžkové péče si zapamatuj DRG a různé složky úhrad podle pravidel příslušného segmentu.", "source": null}, {"id": "27", "topic": "Demografie a studie", "title": "Jaká byla přirozená měna obyvatelstva ČR v letech 2024 a 2025?", "options": ["přirozený úbytek", "stagnaci", "přirozený přírůstek"], "answer": 0, "explanation": "V roce 2024 zemřelo o 27,9 tisíce lidí více, než se živě narodilo. V roce 2025 činil přirozený úbytek 35,7 tisíce.", "source": "pop"}, {"id": "28", "topic": "Demografie a studie", "title": "Index maskulinity znamená:", "options": ["počet novorozených chlapců na 1000 novorozených dívek", "počet mužů na 1000 žen", "počet žen na 1000 mužů"], "answer": 1, "explanation": "Zde jde o poměr mužů k ženám v celé populaci. Poměr chlapců k dívkám při narození je obdobný ukazatel pro novorozence.", "source": null}, {"id": "29", "topic": "Systém a zdraví", "title": "„Nejdražším“ zdravotnickým systémem je pro stát:", "options": ["liberálně-tržní zdravotnictví založené převážně na dobrovolném pojištění (např. USA)", "státní zdravotnictví financované především z daní (např. VB)", "povinné zákonné veřejné pojištění (např. ČR)"], "answer": null, "explanation": "USA jsou příkladem pluralistického modelu s veřejnými i soukromými zdroji. Pro zkoušku rozlišuj celkové, veřejné a soukromé výdaje; označení nejdražší samo o sobě neudává metriku.", "source": null}, {"id": "30", "topic": "Prevence a péče", "title": "Intenzivní péče je:", "options": ["péče o nemocné se selháním jedné či více základních živ. fcí", "péče o nemocné, kteří vyžadují stálou přítomnost zdravotníka", "péče o nemocné s ohrožením selhání jedné či více základních živ. fcí"], "answer": null, "explanation": "Podle § 9 zahrnuje akutní intenzivní lůžková péče náhlé selhávání nebo ohrožení základních životních funkcí i situace, kdy lze tyto stavy důvodně předpokládat. Původní možnosti a a c zachycují jen části definice.", "source": "services"}, {"id": "31", "topic": "Systém a zdraví", "title": "Veřejné zdravotnictví je:", "options": ["lékařský vědní obor", "multidisciplinární vědní obor zdravotnictví", "zdravotnický vědní obor (medicína a ošetřovatelství)"], "answer": 1, "explanation": "Veřejné zdravotnictví je multidisciplinární obor, který se zabývá zdravím populací, jeho determinantami a organizací péče.", "source": null}, {"id": "32", "topic": "Prevence a péče", "title": "Dlouhodobou ošetřovatelskou péči pacientům, kteří nejsou indikováni pro pobyt na odd. akutní péče a jejich stav nedovoluje pobyt doma poskytují:", "options": ["rehabilitační ústavy", "LDN", "Ošetřovatelské oddělení (domy)"], "answer": 1, "explanation": "LDN je typický příklad pracoviště, kde se poskytuje dlouhodobá lůžková péče. Rozhodující je druh péče, stav pacienta a oprávnění poskytovatele.", "source": "services"}, {"id": "32b", "topic": "Systém a zdraví", "title": "Role státu ve zdrav. systému:", "options": ["Oblasti registrace zdrav. zařízení, řízení speciálních zdrav. zařízení", "Oblastí legislativní, lékové politiky, vzdělávání", "Oblastí komunitivní zdrav. péče, zajištění dostupnosti zdrav. péče"], "answer": null, "explanation": "Stát stanovuje legislativní rámec, podílí se na lékové politice a vzdělávání a vykonává regulaci i státní správu. Rozsah jeho role je širší než jediná nabízená trojice.", "source": null}, {"id": "33", "topic": "Demografie a studie", "title": "Počet nových případů onemocnění za určitou dobu v populaci nazýváme:", "options": ["Etiologie", "Prevalence", "Incidence"], "answer": 2, "explanation": "Incidence zachycuje nové případy v určitém období. Prevalence zahrnuje všechny existující případy v definované populaci a čase.", "source": null}, {"id": "34", "topic": "Prevence a péče", "title": "Primární zdravotní péče je:", "options": ["Zdravotní péče poskytovaná přednostně potřebným skupinám", "Bazální zdrav. péče poskytovaná v nemocnicích", "Zdravotní péče poskytována při prvním kontaktu se zdrav. zařízením"], "answer": 2, "explanation": "Primární péče je obvyklé první místo kontaktu se systémem. Zahrnuje průběžnou péči, prevenci a koordinaci.", "source": null}, {"id": "35", "topic": "Systém a zdraví", "title": "Určete model zdrav. systému – obyvatelé odvádějí na financování zdravotní péče část svých příjmů v rámci daňového zatížení státního rozpočtu, ze kterého je pak v rámci státní (národní) zdravotní služby financována zdravotní péče:", "options": ["Bismarkův model", "Beveridgeovský model", "Semiško model"], "answer": 1, "explanation": "Beveridgeův model využívá převážně daňové financování a národní zdravotní službu. Typickým příkladem je britská NHS.", "source": null}, {"id": "36", "topic": "Demografie a studie", "title": "Která skupina cizinců v ČR byla nejpočetnější na konci let 2024 a 2025?", "options": ["Slováci", "Ukrajinci", "Vietnamci"], "answer": 1, "explanation": "Podle počtu evidovaných obyvatel s cizím občanstvím byli občané Ukrajiny nejpočetnější skupinou v ČR na konci let 2024 i 2025.", "source": "foreign"}, {"id": "37", "topic": "Prevence a péče", "title": "Základní principy primární zdravotní péče byly poprvé definovány na konferenci WHO:", "options": ["V Alma Atě 1978", "V New Yorku 1980", "V Mnichově 1985"], "answer": 0, "explanation": "Deklarace z Alma-Aty z roku 1978 vyzdvihla dostupnou primární zdravotní péči a zapojení komunit.", "source": null}, {"id": "38", "topic": "Prevence a péče", "title": "Pojištění, na jehož základě se pojištěnci vyplácí finanční částka jako náhrada mzdy či příjmu v době, kdy pro nemoc není schopen pracovat se nazývá:", "options": ["Zdravotní pojištění", "Sociální pojištění", "Nemocenské pojištění"], "answer": 2, "explanation": "Nemocenské je dávka nemocenského pojištění. U zaměstnanců standardně navazuje od 15. kalendářního dne pracovní neschopnosti na náhradu mzdy poskytovanou zaměstnavatelem za příslušné směny v prvních 14 dnech.", "source": "sick"}, {"id": "39", "topic": "Prevence a péče", "title": "Prevence onemocnění je:", "options": ["Úsilí o předcházení nemocem nespecificky zaměřené", "Posilování tělesné, duševní a sociální pohody", "Úsilí o předcházení nemocem specificky zaměřené"], "answer": null, "explanation": "Prevence má předcházet vzniku nemoci, zachytit ji časně nebo omezit její následky. Podle účelu může být specifická i nespecifická.", "source": null}, {"id": "40", "topic": "Systém a zdraví", "title": "Světová zdravotnická organizace (WHO) byla založena:", "options": ["1948 Kodaň", "1948 Ženeva", "1948 New York"], "answer": null, "explanation": "WHO vznikla vstupem své ústavy v platnost 7. dubna 1948. Ženeva je její sídlo a místo prvního Světového zdravotnického shromáždění v roce 1948; ústava byla přijata v New Yorku v roce 1946.", "source": "whohistory"}, {"id": "41", "topic": "Systém a zdraví", "title": "Žlutá kniha je výstupem pracovní skupiny pro analýzu a reformu českého zdravotnictví v období:", "options": ["Po roce 1948", "Po roce 1989", "Po roce 2006"], "answer": null, "explanation": "U označení Žlutá kniha si ověř, jaký konkrétní dokument má vyučující na mysli a z jakého období pochází.", "source": null}, {"id": "42", "topic": "Systém a zdraví", "title": "Struktura aktuálních determinant zdraví (označte nejvhodnější variantu):", "options": ["Geneticko-konstituční faktory (15 %), socioekonomické prostředí (20 %), životní styl (50 %), zdravotní péče (15 %)", "Geneticko-konstituční faktory (30 %), socioekonomické prostředí (20 %), životní styl (20 %), zdravotní péče (30 %)", "Geneticko-konstituční faktory (15 %), socioekonomické prostředí (50 %), životní styl (20 %), zdravotní péče (15 %)"], "answer": null, "explanation": "Zapamatuj si skupiny determinant zdraví: biologické faktory, životní podmínky, životní styl a zdravotní péče. Uvedené procentní váhy jsou výukové zjednodušení a závisí na modelu a populaci.", "source": null}, {"id": "43", "topic": "Demografie a studie", "title": "Demografie se zabývá:", "options": ["Statistickými aspekty obyvatelstva", "Počtem, strukturou a vývojem populace", "Biosociálními aspekty obyvatelstva"], "answer": 1, "explanation": "Demografie studuje velikost, složení a vývoj obyvatelstva včetně porodnosti, úmrtnosti a migrace.", "source": null}, {"id": "44", "topic": "Systém a zdraví", "title": "Salutogeneze:", "options": ["zkoumá rizikové faktory nemoci", "zkoumá faktory podporující zdraví", "zkoumá faktory prevence nemoci"], "answer": 1, "explanation": "Salutogeneze zkoumá zdroje a procesy, díky kterým se zdraví udržuje nebo zlepšuje.", "source": null}, {"id": "45", "topic": "Systém a zdraví", "title": "Vyberte duální platnou definici zdraví WHO:", "options": ["zdraví je stav optimální kapacity individua účinně vykonávat své role a povinnosti", "zdraví je stav umožňující jedincům a skupinám poznat cíle a uspokojovat potřeby, reagovat na změny a vyrovnávat se svým prostředím, chápe se jako zdroj života, ne jako cíl", "zdraví je stav úplné tělesné, duševní a sociální pohody (well-being) a ne pouze nepřítomnost nemoci nebo vady"], "answer": null, "explanation": "Ústava WHO popisuje zdraví jako tělesnou, duševní a sociální pohodu. Ottawská charta popisuje zdraví jako zdroj pro každodenní život. Otázka míchá dva dokumenty.", "source": "who"}, {"id": "46", "topic": "Prevence a péče", "title": "Projekty Zdravá škola a Zdravé město jsou součástí:", "options": ["Národního programu zdraví (NPZ)", "Programu Zdraví pro všechny do roku 2000 (HFA 2000)", "Národního akčního plánu zdraví a životního prostředí (NEHAP)"], "answer": null, "explanation": "Zdravá města a Školy podporující zdraví jsou programy podpory zdraví navazující na iniciativy WHO. V ČR se rozvíjely v kontextu Národního programu zdraví a mezinárodní spolupráce.", "source": "nehap"}, {"id": "47", "topic": "Prevence a péče", "title": "Včasná diagnostika a účinná léčba a snaha předejít nežádoucímu průběhu onemocnění je:", "options": ["Primární prevence", "Sekundární prevence", "Terciární prevence"], "answer": 1, "explanation": "Sekundární prevence cílí na časný záchyt a včasnou léčbu. Primární předchází vzniku onemocnění a terciární omezuje jeho důsledky.", "source": null}, {"id": "48", "topic": "Prevence a péče", "title": "Národní akční plán zdraví a životního prostředí (NEHAP) je aplikací strategického programu WHO:", "options": ["Zdraví pro všechny do roku 2000 (HFA 2000)", "Národní program zdraví (NPZ)", "Zdraví 21 – zdraví pro všechny v 21. století (HEALTH 21)"], "answer": null, "explanation": "Český NEHAP schválený v roce 1998 navazuje na evropský proces v oblasti životního prostředí a zdraví, zejména na konferenci v Helsinkách v roce 1994.", "source": "nehap"}, {"id": "49", "topic": "Pojištění a úhrady", "title": "Různé varianty otázek týkající se růstu a snižování nákladů:", "options": [], "answer": null, "explanation": "Náklady mohou růst kvůli dražším technologiím, léčivům, duplicitním výkonům nebo komplikacím. Jednodenní chirurgie a omezení komplikací mohou snížit náklady v konkrétním provozu. Dopad dalších opatření závisí na výsledcích a způsobu financování.", "source": null}, {"id": "50", "topic": "Pojištění a úhrady", "title": "Zdravotní pojištění: OSVČ 13,5 %, zaměstnanec (4,5 %) + zaměstnavatel (9 %), stát 13,5 %", "options": [], "answer": null, "explanation": "OSVČ a zaměstnání používají sazbu 13,5 % z příslušného vyměřovacího základu. U zaměstnance se běžně dělí na 4,5 % a 9 %. Stát platí za zákonem vymezené pojištěnce z vlastního stanoveného základu.", "source": "pay"}, {"id": "51", "topic": "Pojištění a úhrady", "title": "Máme 7 zdravotních pojišťoven.", "options": [], "answer": null, "explanation": "Sedm pojišťoven: VZP, VoZP, ČPZP, OZP, ZPŠ, ZP MV ČR a RBP.", "source": "insurers"}, {"id": "52", "topic": "Pojištění a úhrady", "title": "Kódy pojišťoven:", "options": [], "answer": null, "explanation": "111 VZP · 201 VoZP · 205 ČPZP · 207 OZP · 209 ZPŠ · 211 ZP MV ČR · 213 RBP.", "source": "insurers"}, {"id": "53", "topic": "Pojištění a úhrady", "title": "Roční limit na započitatelné doplatky za předepsané léčivé přípravky a potraviny pro zvláštní lékařské účely:", "options": [], "answer": null, "explanation": "Roční ochranný limit je zpravidla 5 000 Kč, u dětí a pojištěnců od 65 let 1 000 Kč, od 70 let a pro zákonem vymezené osoby s invaliditou 500 Kč. Od roku 2025 sleduje započitatelné doplatky systém eRecept. Podmínky ověř v § 16b.", "source": "limits"}, {"id": "54", "topic": "Pojištění a úhrady", "title": "Pojištěnec má právo: Změnit pojišťovnu jednou za 12 měsíců (vždy k 1. lednu), požadavek je nutný podat půl roku předem.", "options": [], "answer": null, "explanation": "Pojišťovnu lze změnit jednou za 12 měsíců, k 1. lednu nebo k 1. červenci. Přihláška se podává v předcházejícím pololetí nejpozději tři měsíce před změnou.", "source": "switch"}, {"id": "55", "topic": "Pojištění a úhrady", "title": "Výběr poskytovatele zdrav. služeb jednou za 3 měsíce (např. praktický lékař).", "options": [], "answer": null, "explanation": "Registrujícího poskytovatele, například praktického lékaře, lze změnit jednou za tři měsíce.", "source": "law"}, {"id": "56", "topic": "Prevence a péče", "title": "Střední nemocnice mají 300–600 lůžek.", "options": [], "answer": null, "explanation": "U hranic počtu lůžek záleží na použité klasifikaci. Status fakultní nemocnice má zvláštní zákonné vymezení a samotný počet lůžek jej neurčuje.", "source": "services"}, {"id": "57", "topic": "Pojištění a úhrady", "title": "Cíle zdravotní pojišťovny: Ekvita, vysoká kvalita zdravotní péče, makroekonomická hospodárnost.", "options": [], "answer": null, "explanation": "Ve studijním kontextu rozlišuj dostupnost a ekvitu, kvalitu péče a hospodárnost. Rozhodnutí o investici jedné nemocnice patří primárně na mikroekonomickou úroveň.", "source": null}, {"id": "58", "topic": "Pojištění a úhrady", "title": "Při narození dítěte -> dostává pojišťovnu po matce. Právo změnit pojišťovnu má až při přidělení rodného čísla.", "options": [], "answer": null, "explanation": "Novorozence zpravidla registruje zákonný zástupce do osmi dnů u pojišťovny matky; pokud matka není v českém veřejném systému a otec ano, u pojišťovny otce. Pro změnu platí standardní pravidla.", "source": "newborn"}, {"id": "59", "topic": "Pojištění a úhrady", "title": "Financování zdravotních zařízení:", "options": [], "answer": null, "explanation": "Zapamatuj si vazby: akutní lůžková péče a DRG; praktičtí lékaři a kapitačně-výkonové platby; vybrané obory a výkonové, případové či denní platby. Skutečné kombinace stanoví pravidla segmentu a smlouvy.", "source": null}, {"id": "60", "topic": "Pojištění a úhrady", "title": "Regulační poplatek za využití pohotovostní služby se neplatí, pokud dojde k následnému přijetí pojištěnce do lůžkové péče.", "options": [], "answer": null, "explanation": "Poplatek za pohotovost se neplatí, pokud lékař v rámci pohotovosti rozhodne o přijetí do lůžkové péče.", "source": "fee"}, {"id": "61", "topic": "Pojištění a úhrady", "title": "Regulační poplatek neplatí mladší 18 let.", "options": [], "answer": null, "explanation": "Pro pohotovost platí poplatek 90 Kč a zákonné výjimky. Samotný věk pod 18 let není obecnou výjimkou.", "source": "fee"}, {"id": "62", "topic": "Pojištění a úhrady", "title": "Výjimky regulačního poplatku: Dětský domov, pěstounská péče, umístění bez souhlasu (detence), nařízená izolace (infekční), prokázání (ne starší 30 dnů) o dávkách v hmotné nouzi, domovy pro seniory apod.", "options": [], "answer": null, "explanation": "Mezi výjimky z 90 Kč patří přijetí do lůžkové péče, vymezené formy náhradní a ústavní péče, doložená hmotná nouze a vybrané situace u pobytových sociálních služeb. Úplný výčet je v § 16a.", "source": "fee"}, {"id": "63", "topic": "Prevence a péče", "title": "Vojenská nemocnice je státní a spadá pod správu Ministerstva obrany.", "options": [], "answer": null, "explanation": "Vojenská zdravotnická zařízení spravuje resort obrany. Konkrétní právní formu si ověř podle dané nemocnice.", "source": null}, {"id": "64", "topic": "Systém a zdraví", "title": "Zdraví je individuální celospolečenský, tedy veřejný statek.", "options": [], "answer": null, "explanation": "Zdraví má individuální i společenský rozměr. Jako veřejný statek v ekonomickém smyslu lze popisovat některé činnosti ochrany veřejného zdraví, například celopopulační dohled.", "source": null}, {"id": "65", "topic": "Systém a zdraví", "title": "Ukazatelé zdravotní péče – zdravotní indikátory: mohou být kvalitativní i kvantitativní.", "options": [], "answer": null, "explanation": "Kvantitativní indikátor vyjadřuje počet, podíl nebo míru. Kvalitativní indikátor může popsat například existenci pravidla či standardu.", "source": null}, {"id": "66", "topic": "Systém a zdraví", "title": "Role státu: Legislativa, léková politika, vzdělávání.", "options": [], "answer": null, "explanation": "Mezi role státu patří právní rámec, regulace včetně lékové politiky, vzdělávání a ochrana veřejného zdraví.", "source": null}, {"id": "67", "topic": "Systém a zdraví", "title": "Existence zákonů, nařízení a programů pro ochranu před škodlivinami, jedná se o indikátor:", "options": ["zabezpečení obyvatelstva zdravotní péčí a její kvality", "zabezpečení zdravotně relevantních životních a pracovních podmínek", "zdravotního stavu", "zdravotní politiky státu"], "answer": 3, "explanation": "Otázka se ptá na existenci legislativy a programů, tedy na nástroje zdravotní politiky. Měření hladiny škodlivin by popisovalo životní či pracovní podmínky.", "source": null}, {"id": "68", "topic": "Systém a zdraví", "title": "Nabídka zdravotní péče je dána celkovým počtem zdravotních zařízení v dané lokalitě, regionu, státu: pravda/nepravda", "options": [], "answer": null, "explanation": "Počet zařízení je jen jedna složka nabídky. Důležité jsou také kapacita, typ služeb, personál, ordinační doba a geografická dostupnost.", "source": null}, {"id": "69", "topic": "Pojištění a úhrady", "title": "Výdaje na zdravotnictví vykazují:", "options": ["každoroční nárůst", "každoroční pokles", "stagnaci"], "answer": null, "explanation": "Při sledování výdajů rozliš nominální a reálné hodnoty, výdaje na osobu a podíl na HDP. Tempo růstu závisí na období.", "source": "accounts"}, {"id": "70", "topic": "Pojištění a úhrady", "title": "Náklady na zdravotnictví lze rozdělit na:", "options": ["kolektivní náklady, mikro- a makroekonomické náklady a náklady na zdravotnické služby", "individuální náklady, mikro- a makroekonomické náklady a náklady na zdravotnické služby", "sociální náklady, mikro- a makroekonomické náklady a náklady na zdravotnické služby"], "answer": null, "explanation": "Klasifikaci nákladů určuje účel analýzy: přímé a nepřímé, fixní a variabilní, případně náklady hodnocené z pohledu nemocnice nebo celé ekonomiky.", "source": null}, {"id": "71", "topic": "Pojištění a úhrady", "title": "V případě novorozence, které má pobyt na území ČR, vzniká pojištění dnem:", "options": ["jeho přihlášením na matrice příslušného úřadu", "jeho přihlášením na příslušnou zdravotní pojišťovnu", "jeho narozením"], "answer": 2, "explanation": "U novorozence, který splňuje zákonné podmínky účasti, vzniká pojištění narozením. Registrace je následná oznamovací povinnost.", "source": "law"}, {"id": "72", "topic": "Pojištění a úhrady", "title": "Náklady ve zdravotnictví, jež dokládají významný vliv úrovně zdraví na HNP, jsou:", "options": ["makroekonomické", "zdravotnické služby", "sociální", "mikroekonomické"], "answer": 0, "explanation": "Makroekonomická perspektiva posuzuje dopady na celou ekonomiku, například vliv nemocnosti na produktivitu a hrubý národní produkt.", "source": null}, {"id": "73", "topic": "Pojištění a úhrady", "title": "Přiřaďte k oblastem, zda náklady zvyšují nebo snižují:", "options": [], "answer": null, "explanation": "Nové technologie, vyšší mzdy nebo vyšší četnost chronických onemocnění mohou zvyšovat výdaje. Jednodenní chirurgie může náklady snižovat. U prevence a kvality záleží na nákladech programu, výsledcích a časovém horizontu.", "source": null}, {"id": "p1", "topic": "Pojištění a úhrady", "title": "Kdy lze změnit zdravotní pojišťovnu?", "options": ["K 1. lednu nebo k 1. červenci", "Kdykoli po třech měsících", "Pouze k 1. lednu"], "answer": 0, "explanation": "Pojišťovnu lze změnit jednou za 12 měsíců, k 1. lednu nebo k 1. červenci. Přihláška se podává v předcházejícím pololetí nejpozději tři měsíce před změnou.", "source": "switch"}, {"id": "p2", "topic": "Pojištění a úhrady", "title": "Jak se platí pojistné zaměstnance při běžném výpočtu?", "options": ["13,5 % pouze zaměstnanec", "4,5 % zaměstnanec a 9 % zaměstnavatel", "9 % zaměstnanec a 4,5 % zaměstnavatel"], "answer": 1, "explanation": "OSVČ a zaměstnání používají sazbu 13,5 % z příslušného vyměřovacího základu. U zaměstnance se běžně dělí na 4,5 % a 9 %. Stát platí za zákonem vymezené pojištěnce z vlastního stanoveného základu.", "source": "pay"}, {"id": "p3", "topic": "Pojištění a úhrady", "title": "Který kód má VZP?", "options": ["211", "201", "111"], "answer": 2, "explanation": "111 VZP · 201 VoZP · 205 ČPZP · 207 OZP · 209 ZPŠ · 211 ZP MV ČR · 213 RBP.", "source": "insurers"}, {"id": "p4", "topic": "Pojištění a úhrady", "title": "Jaký je běžný ochranný limit u pojištěnce ve věku 72 let?", "options": ["500 Kč", "1 000 Kč", "5 000 Kč"], "answer": 0, "explanation": "Roční ochranný limit je zpravidla 5 000 Kč, u dětí a pojištěnců od 65 let 1 000 Kč, od 70 let a pro zákonem vymezené osoby s invaliditou 500 Kč. Od roku 2025 sleduje započitatelné doplatky systém eRecept. Podmínky ověř v § 16b.", "source": "limits"}, {"id": "p5", "topic": "Pojištění a úhrady", "title": "Po ošetření na pohotovosti lékař rozhodl o přijetí do lůžkové péče. Jaký je poplatek?", "options": ["90 Kč", "0 Kč", "500 Kč"], "answer": 1, "explanation": "Poplatek za pohotovost se neplatí, pokud lékař v rámci pohotovosti rozhodne o přijetí do lůžkové péče.", "source": "fee"}, {"id": "p6", "topic": "Pojištění a úhrady", "title": "Osvobozuje samotný věk 16 let od poplatku za pohotovost?", "options": ["Ano", "Ne, výjimky jsou vymezeny zákonem", "Ano, ale jen u zubní pohotovosti"], "answer": 1, "explanation": "Pro pohotovost platí poplatek 90 Kč a zákonné výjimky. Samotný věk pod 18 let není obecnou výjimkou.", "source": "fee"}, {"id": "p7", "topic": "Pojištění a úhrady", "title": "Jaký systém třídí hospitalizační případy do skupin?", "options": ["DRG", "NEHAP", "HFA"], "answer": 0, "explanation": "Zapamatuj si vazby: akutní lůžková péče a DRG; praktičtí lékaři a kapitačně-výkonové platby; vybrané obory a výkonové, případové či denní platby. Skutečné kombinace stanoví pravidla segmentu a smlouvy.", "source": null}, {"id": "p8", "topic": "Demografie a studie", "title": "Co zachycuje prevalence?", "options": ["Pouze nová onemocnění za období", "Existující případy v definované populaci a čase", "Příčinu onemocnění"], "answer": 1, "explanation": "Incidence zachycuje nové případy v určitém období. Prevalence zahrnuje všechny existující případy v definované populaci a čase.", "source": null}, {"id": "p9", "topic": "Prevence a péče", "title": "Který stav může vyžadovat akutní intenzivní lůžkovou péči?", "options": ["Náhlé selhávání nebo náhlé ohrožení životních funkcí", "Výhradně stav po stabilizaci bez rizika zhoršení", "Pouze plánovaná rehabilitace"], "answer": 0, "explanation": "Podle § 9 zahrnuje akutní intenzivní lůžková péče náhlé selhávání nebo ohrožení základních životních funkcí i situace, kdy lze tyto stavy důvodně předpokládat. Původní možnosti a a c zachycují jen části definice.", "source": "services"}, {"id": "p10", "topic": "Systém a zdraví", "title": "Ve kterém roce vstoupila v platnost ústava WHO?", "options": ["1946", "1948", "1978"], "answer": 1, "explanation": "WHO vznikla vstupem své ústavy v platnost 7. dubna 1948. Ženeva je její sídlo a místo prvního Světového zdravotnického shromáždění v roce 1948; ústava byla přijata v New Yorku v roce 1946.", "source": "whohistory"}, {"id": "p11", "topic": "Pojištění a úhrady", "title": "Kolik zdravotních pojišťoven působí v českém veřejném systému?", "options": ["Pět", "Sedm", "Devět"], "answer": 1, "explanation": "Sedm pojišťoven: VZP, VoZP, ČPZP, OZP, ZPŠ, ZP MV ČR a RBP.", "source": "insurers"}, {"id": "p12", "topic": "Pojištění a úhrady", "title": "Dokdy se zpravidla hlásí narození pojištěnce pojišťovně?", "options": ["Do tří měsíců", "Do 30 dnů", "Do osmi dnů od narození"], "answer": 2, "explanation": "Novorozence zpravidla registruje zákonný zástupce do osmi dnů u pojišťovny matky; pokud matka není v českém veřejném systému a otec ano, u pojišťovny otce. Pro změnu platí standardní pravidla.", "source": "newborn"}, {"id": "modely", "topic": "Systém a zdraví", "title": "Čtyři modely zdravotnictví", "options": [], "answer": null, "source": null, "explanation": "Bismarck: povinné zdravotní pojištění (ČR jako příklad). Beveridge: především daně a národní zdravotní služba (britská NHS). Semaško: centrální plánování a převaha státních zařízení. Pluralistický model USA: kombinace soukromého pojištění a programů jako Medicare (zejména od 65 let a u některých dalších skupin) a Medicaid (zejména podle příjmu a podmínek státu). Gatekeeping znamená koordinaci vstupu ke specialistovi přes primární péči."}, {"id": "zakony", "topic": "Systém a zdraví", "title": "Zákony a úrovně péče", "options": [], "answer": null, "source": "services", "explanation": "48/1997 Sb. upravuje veřejné zdravotní pojištění. 372/2011 Sb. upravuje zdravotní služby, práva pacientů a povinnosti poskytovatelů a zrušil zákon 160/1992 Sb. Zákon 258/2000 Sb. se týká ochrany veřejného zdraví. Primární, sekundární a terciární péče vyjadřují úrovně péče a specializace. Akutní péči určuje účel a stav pacienta, ne prostá hranice 30 dnů. Poskytovatel může být fyzická nebo právnická osoba s příslušným oprávněním."}, {"id": "naklady", "topic": "Pojištění a úhrady", "title": "Přímé a nepřímé náklady", "options": [], "answer": null, "source": null, "explanation": "Přímý náklad lze přiřadit konkrétní službě nebo výkonu (např. materiál a přímo přiřaditelný čas personálu). Ve zdravotní ekonomii bývá příkladem nepřímého dopadu ztráta produktivity při nemoci. V manažerském účetnictví jsou nepřímé náklady režijní náklady sdílené více výkony. Přerozdělování pojistného mezi pojišťovnami zohledňuje rozdíly v očekávané nákladovosti pojištěnců podle zákonných pravidel."}]</script>
+<script>
+const sources = {
+  law: ['Zákon o veřejném zdravotním pojištění', 'https://www.e-sbirka.cz/sb/1997/48'],
+  services: ['Zákon o zdravotních službách', 'https://www.zakonyprolidi.cz/cs/2011-372'],
+  accounts: ['ČSÚ · Zdravotnické účty 2024', 'https://csu.gov.cz/produkty/vysledky-zdravotnickych-uctu'],
+  mamo: ['Národní program screeningu prsu', 'https://www.mamo.cz/cs/o-programu/jak-se-objednat/'],
+  series: ['ČSÚ · Demografické časové řady', 'https://data.csu.gov.cz/datastat/info/SADA/OBY01CR'],
+  pop: ['ČSÚ · Pohyb obyvatelstva v roce 2025', 'https://csu.gov.cz/rychle-informace/pohyb-obyvatelstva-rok-2025'],
+  yearbook: ['ČSÚ · Demografická ročenka 2025', 'https://csu.gov.cz/produkty/demograficka-rocenka-ceske-republiky-2025'],
+  foreign: ['ČSÚ · Počet cizinců podle občanství', 'https://csu.gov.cz/pocet-cizincu-demograficke-udalosti'],
+  eupha: ['European Public Health Association', 'https://eupha.org/'],
+  pay: ['VZP · Výpočet pojistného zaměstnance', 'https://www.vzp.cz/platci/informace/zamestnavatel/vymerovaci-zaklad-a-vypocet-pojistneho/vypocet-pojistneho'],
+  sick: ['ČSSZ · Nemocenské', 'https://www.cssz.cz/nemocenske'],
+  who: ['Ústava WHO', 'https://www.who.int/about/governance/constitution/'],
+  whohistory: ['WHO · Historie organizace', 'https://www.who.int/about/history/'],
+  nehap: ['Vláda ČR · Koncepce zdravotnictví', 'https://vlada.gov.cz/cz/clenove-vlady/historie-minulych-vlad/%21-koncepce-zdravotnictvi-2060/'],
+  insurers: ['Ministerstvo zdravotnictví · Zdravotní pojišťovny', 'https://mzd.gov.cz/zdravotni-pojistovny-2/'],
+  limits: ['VZP · Ochranné limity', 'https://www.vzp.cz/pojistenci/informace-a-zivotni-situace/regulacni-poplatky-a-ochranne-limity/ochranne-limity'],
+  switch: ['VZP · Změna zdravotní pojišťovny', 'https://www.vzp.cz/o-nas/informace/zivotni-situace/zmena-zdravotni-pojistovny'],
+  newborn: ['VZP · Přihlášení novorozence', 'https://www.vzp.cz/o-nas/nejcasteji-resite/otazka/jak-mam-prihlasit-ke-zdravotnimu-pojisteni-novorozene-dite?topicid=13844'],
+  fee: ['VZP · Regulační poplatky', 'https://www.vzp.cz/pojistenci/informace-a-zivotni-situace/regulacni-poplatky-a-ochranne-limity/regulacni-poplatky']
+};
+const byId = id => document.getElementById(id);
+const data = JSON.parse(byId('data').textContent);
+const graded = data.filter(item => item.answer !== null);
+const study = data.filter(item => !/^p\d+$/.test(item.id));
+const topics = [...new Set(data.map(item => item.topic))];
+const storageKey = 'verejne-zdravotnictvi-chyby-v1';
+
+function savedMistakes() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    return new Set(Array.isArray(saved) ? saved : []);
+  } catch {
+    return new Set();
+  }
+}
+const missed = savedMistakes();
+function saveMistakes() {
+  try { localStorage.setItem(storageKey, JSON.stringify([...missed])); }
+  catch { /* The current session still keeps mistakes in memory. */ }
+}
+function node(tag, value = '', className = '') {
+  const element = document.createElement(tag);
+  element.textContent = value;
+  element.className = className;
+  return element;
+}
+function action(label, handler, className = '') {
+  const button = node('button', label, className);
+  button.type = 'button';
+  button.addEventListener('click', handler);
+  return button;
+}
+function reference(item) {
+  const [label, url] = sources[item.source];
+  const link = node('a', label, 'reference');
+  link.href = url;
+  return link;
+}
+function explanation(box, item) {
+  box.append(node('p', item.explanation));
+  if (item.source) box.append(reference(item));
+}
+function focusableHeading(text, tag = 'h3') {
+  const heading = node(tag, text);
+  heading.tabIndex = -1;
+  return heading;
+}
+function filter(items, topic) {
+  return topic ? items.filter(item => item.topic === topic) : items;
+}
+function shuffled(items) {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+function normalize(text) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu, '');
+}
+function renderStudy() {
+  const words = normalize(byId('study-search').value.trim()).split(/\s+/);
+  const found = filter(study, byId('study-topic').value).filter(item => {
+    const text = normalize(item.title + ' ' + item.explanation);
+    return words.every(word => text.includes(word));
+  });
+  byId('study-count').textContent = found.length ? 'Počet položek: ' + found.length : 'Žádné položky neodpovídají hledání.';
+  byId('study-list').replaceChildren(...found.map(item => {
+    const detail = node('details');
+    const content = node('div', '', 'detail');
+    if (item.answer !== null) content.append(node('strong', item.options[item.answer]));
+    explanation(content, item);
+    detail.append(node('summary', item.title), content);
+    return detail;
+  }));
+}
+function switchView(view) {
+  for (const section of ['study', 'cards', 'quiz']) byId(section).hidden = view !== section;
+  for (const button of document.querySelectorAll('[data-view]')) {
+    if (button.dataset.view === view) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
+  byId(view + '-title').focus();
+}
+
+let deck = [...graded];
+let cardIndex = 0;
+function renderCard(focus = false) {
+  const item = deck[cardIndex];
+  const box = node('article', '', 'card');
+  const heading = focusableHeading(item.title);
+  const answer = node('div', '', 'answer');
+  answer.id = 'card-answer';
+  answer.hidden = true;
+  answer.append(node('strong', item.options[item.answer]));
+  explanation(answer, item);
+  const reveal = action('Ukázat odpověď', () => {
+    answer.hidden = !answer.hidden;
+    reveal.textContent = answer.hidden ? 'Ukázat odpověď' : 'Skrýt odpověď';
+    reveal.setAttribute('aria-expanded', String(!answer.hidden));
+  }, 'primary');
+  reveal.setAttribute('aria-expanded', 'false');
+  reveal.setAttribute('aria-controls', answer.id);
+  const previous = action('Předchozí', () => { cardIndex--; renderCard(true); });
+  const next = action('Další', () => { cardIndex++; renderCard(true); });
+  previous.disabled = cardIndex === 0;
+  next.disabled = cardIndex === deck.length - 1;
+  const actions = node('div', '', 'actions');
+  actions.append(previous, reveal, next);
+  box.append(node('p', (cardIndex + 1) + ' / ' + deck.length + ' · ' + item.topic, 'meta'), heading, actions, answer);
+  byId('card-body').replaceChildren(box);
+  if (focus) heading.focus();
+}
+
+let attempt = [];
+let questionIndex = 0;
+let choice = null;
+let responses = [];
+function available() { return filter(graded, byId('quiz-topic').value); }
+function updateSetup() {
+  byId('quiz-available').textContent = 'Dostupných otázek: ' + available().length;
+  byId('mistakes').disabled = !graded.some(item => missed.has(item.id));
+}
+function start(items, limit) {
+  attempt = shuffled(items).slice(0, limit).map(item => ({
+    ...item, order: shuffled(item.options.map((_, index) => index))
+  }));
+  if (!attempt.length) return;
+  questionIndex = 0;
+  choice = null;
+  responses = [];
+  byId('quiz-setup').hidden = true;
+  renderQuestion();
+}
+function settings() {
+  byId('quiz-body').replaceChildren();
+  byId('quiz-setup').hidden = false;
+  updateSetup();
+  byId('quiz-title').focus();
+}
+function renderQuestion() {
+  const item = attempt[questionIndex];
+  const reviewed = responses.length > questionIndex;
+  const box = node('article', '', 'card');
+  const heading = focusableHeading(item.title);
+  const progress = node('progress', '', 'progress');
+  progress.max = attempt.length;
+  progress.value = responses.length;
+  progress.setAttribute('aria-label', 'Zodpovězené otázky');
+  const options = node('div', '', 'options');
+  const submit = action('Zkontrolovat', () => {
+    responses.push(choice);
+    if (choice === item.answer) missed.delete(item.id);
+    else missed.add(item.id);
+    saveMistakes();
+    renderQuestion();
+  }, 'primary');
+  submit.disabled = true;
+  for (const [position, index] of item.order.entries()) {
+    const option = action('', () => {
+      choice = index;
+      for (const button of options.children) button.setAttribute('aria-pressed', String(button === option));
+      submit.disabled = false;
+    }, 'option');
+    option.append(node('small', String.fromCharCode(65 + position) + '.'), node('span', item.options[index]));
+    option.setAttribute('aria-pressed', String(index === choice));
+    if (reviewed) {
+      option.disabled = true;
+      if (index === item.answer) option.classList.add('correct');
+      if (index === choice && choice !== item.answer) option.classList.add('incorrect');
+    }
+    options.append(option);
+  }
+  box.append(node('p', 'Otázka ' + (questionIndex + 1) + ' z ' + attempt.length + ' · ' + item.topic, 'meta'), progress, heading, options);
+  const actions = node('div', '', 'actions');
+  let focusTarget = heading;
+  if (reviewed) {
+    const correct = choice === item.answer;
+    const result = node('div', '', 'feedback' + (correct ? '' : ' wrong'));
+    result.tabIndex = -1;
+    result.append(node('strong', correct ? 'Správně' : 'Správná odpověď: ' + item.options[item.answer]));
+    explanation(result, item);
+    box.append(result);
+    focusTarget = result;
+    const isLast = questionIndex === attempt.length - 1;
+    actions.append(action(isLast ? 'Zobrazit výsledek' : 'Další otázka', () => {
+      if (isLast) return finish();
+      questionIndex++;
+      choice = null;
+      renderQuestion();
+    }, 'primary'));
+  } else {
+    actions.append(submit);
+  }
+  actions.append(action('Ukončit test', settings));
+  box.append(actions);
+  byId('quiz-body').replaceChildren(box);
+  focusTarget.focus();
+}
+function finish() {
+  const wrong = attempt.filter((item, index) => item.answer !== responses[index]);
+  const box = node('article', '', 'card');
+  const title = focusableHeading('Výsledek: ' + (attempt.length - wrong.length) + ' / ' + attempt.length);
+  box.append(title);
+  const actions = node('div', '', 'actions');
+  if (wrong.length) {
+    actions.append(action('Zopakovat chybné otázky', () => start(wrong, wrong.length), 'primary'));
+    const list = node('div', '', 'results');
+    for (const item of wrong) {
+      const details = node('details');
+      const content = node('div', '', 'detail');
+      content.append(node('p', 'Správná odpověď: ' + item.options[item.answer]));
+      explanation(content, item);
+      details.append(node('summary', item.title), content);
+      list.append(details);
+    }
+    box.append(list);
+  } else {
+    box.append(node('p', 'Všechny odpovědi jsou správně.', 'meta'));
+  }
+  actions.append(action('Nastavit nový test', settings));
+  box.append(actions);
+  byId('quiz-body').replaceChildren(box);
+  title.focus();
+}
+
+for (const id of ['study-topic', 'cards-topic', 'quiz-topic']) {
+  const select = byId(id);
+  select.add(new Option('Všechna témata', ''));
+  for (const topic of topics) select.add(new Option(topic, topic));
+}
+for (const button of document.querySelectorAll('[data-view]')) {
+  button.addEventListener('click', () => switchView(button.dataset.view));
+}
+byId('study-topic').addEventListener('change', renderStudy);
+byId('study-search').addEventListener('input', renderStudy);
+byId('cards-topic').addEventListener('change', () => {
+  deck = filter(graded, byId('cards-topic').value);
+  cardIndex = 0;
+  renderCard();
+});
+byId('mix-cards').addEventListener('click', () => {
+  deck = shuffled(deck);
+  cardIndex = 0;
+  renderCard(true);
+});
+byId('quiz-topic').addEventListener('change', updateSetup);
+byId('begin').addEventListener('click', () => {
+  const items = available();
+  const size = byId('quiz-size').value;
+  start(items, size === 'all' ? items.length : Number(size));
+});
+byId('start-now').addEventListener('click', () => { switchView('quiz'); start(graded, 10); });
+byId('mistakes').addEventListener('click', () => start(graded.filter(item => missed.has(item.id)), graded.length));
+renderStudy();
+renderCard();
+updateSetup();
+</script>
+</body>
+</html>
